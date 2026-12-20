@@ -10,7 +10,7 @@ def get_capacitance(ser, duration=2):
     while time.monotonic() - start < duration:
         line = ser.readline().decode("utf-8", errors="ignore")
 
-        values = dict(re.findall(r"GPIO(\d+):\s*(\d+)", line))
+        values = dict(re.findall(r"GPIO(\d+):\s*(-?\d+)", line))
 
         if all(pin in values for pin in ["32", "33", "27", "14"]):
             data.append({
