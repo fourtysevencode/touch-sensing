@@ -139,16 +139,10 @@ def visualize(smoothing_window=5):
                 diff_ax.set_xlabel("Time (seconds)")
                 diff_ax.grid(alpha=0.3)
 
-            comparison = next(
-                ("-vs-".join(pair) for pair in GESTURE_PAIRS if gesture in pair),
-                gesture
-            )
-            save_graph(
-                fig,
-                gesture,
-                f"{comparison}_{gesture}-{len(batch)}-trials_"
-                f"trials-{start + 1}-to-{start + len(batch)}"
-            )
+            filename = f"{gesture}-{len(batch)}-trials"
+            if len(trials) > trials_per_window:
+                filename += f"_{start + 1}-to-{start + len(batch)}"
+            save_graph(fig, gesture, filename)
 
     plt.show()
 

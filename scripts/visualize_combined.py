@@ -46,9 +46,9 @@ def visualize_combined(smoothing_window=5):
             if handles:
                 ax.legend(handles, labels)
 
-        counts = "_".join(f"{gesture}-{trial_counts[gesture]}-trials" for gesture in pair)
+        filename = "_vs_".join(f"{gesture}-{trial_counts[gesture]}-trials" for gesture in pair)
         comparison = "-vs-".join(pair)
-        save_graph(fig, comparison, f"{comparison}_{counts}")
+        save_graph(fig, comparison, filename)
 
     plt.show()
 
