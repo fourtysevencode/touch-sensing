@@ -64,6 +64,13 @@ uv pip install -r requirements.txt
 
 If an existing virtual environment uses a different Python version, create a fresh Python 3.14 environment before installing the dependencies.
 
+The inference window uses Tkinter. On macOS with Homebrew Python, install Tk support matching the Python version in your environment:
+
+```bash
+brew install python-tk@3.14
+# For a Python 3.15 environment, use python-tk@3.15 instead.
+```
+
 ### ESP32 setup
 
 1. Connect the electrodes to the GPIO pins shown above.
@@ -281,16 +288,23 @@ Connect the ESP32 running `main.py` and run:
 python scripts/infer.py
 ```
 
-Press Enter to start a two-second recording, perform one gesture, and wait for the predicted class and its estimated probability. Press Ctrl+C to exit. To specify a serial port or capture one recording:
+The Tkinter window lets you edit the serial port, click **Capture gesture**, and perform one gesture when the recording prompt appears. It displays the predicted class, estimated probability and a history of recordings. Use **Open CSV** to classify existing recordings without connecting the board. To specify a serial port at startup:
 
 ```bash
-python scripts/infer.py --port /dev/cu.usbserial-0001 --once
+python scripts/infer.py --port /dev/cu.usbserial-0001
 ```
 
 You can also run inference from an existing CSV without connecting the board:
 
 ```bash
 python scripts/infer.py --csv data.csv
+```
+
+For terminal-only inference, use `--cli`. The `--once` option captures one live recording in terminal mode.
+
+```bash
+python scripts/infer.py --cli --csv data.csv
+python scripts/infer.py --cli --once
 ```
 
 For each recording, inference extracts the same features used during training, selects the stored feature order, and calls the saved model. If the CSV includes gesture labels, the script prints the actual gesture alongside the prediction and estimated probability.
