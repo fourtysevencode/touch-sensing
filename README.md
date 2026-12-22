@@ -1,5 +1,9 @@
 # Touchless Capacitive Gesture Recognition
 
+**[Read the full physics project report (PDF)](docs/project-report.pdf)**
+
+![ESP32 capacitive gesture recognition prototype with four aluminium-foil electrodes and live inference interface](docs/prototype.jpeg)
+
 An ESP32-based gesture recognition prototype that uses four aluminium-foil capacitive electrodes and machine learning to classify hand movement above a sensing surface. The project investigates how capacitive coupling changes with hand position and how those changes can be used to recognize gestures.
 
 The current prototype recognizes four gestures: **left, right, clockwise and anticlockwise**. A computer collects sensor readings over USB serial, visualizes them, extracts spatial and temporal features, and trains a classifier that predicts a gesture from a two-second recording.
