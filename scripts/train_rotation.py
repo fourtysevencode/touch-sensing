@@ -86,7 +86,7 @@ def train_rotation(path=DATA_PATH):
     if counts.min() < 8:
         raise ValueError("At least eight trials per rotation gesture are required")
 
-    model = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=2)
+    model = make_pipeline(StandardScaler(), LogisticRegression())
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     predictions = cross_val_predict(model, X, y, cv=cv)
     print(f"\nFive-fold trial accuracy: {accuracy_score(y, predictions):.1%}")
@@ -103,8 +103,9 @@ def train_rotation(path=DATA_PATH):
     print(f"\nLatest-trial accuracy: {accuracy_score(y[test], predictions):.1%}")
     print(pd.DataFrame(confusion_matrix(y[test], predictions, labels=GESTURES),
                        index=GESTURES, columns=GESTURES))
-    print("\nTop five features:")
-    print(pd.Series(model.feature_importances_, index=X.columns).nlargest(5).to_string())
+    print("\nTop five features by absolute coefficient:")
+    coefficients = model.named_steps["logisticregression"].coef_[0]
+    print(pd.Series(np.abs(coefficients), index=X.columns).nlargest(5).to_string())
 
     return model.fit(X, y)
 

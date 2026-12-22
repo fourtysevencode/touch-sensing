@@ -44,7 +44,7 @@ The values are raw sensor counts. Absolute capacitance in farads requires separa
 | [`scripts/visualize_combined.py`](scripts/visualize_combined.py) | Compares opposing directions using overlaid sensor traces. |
 | [`docs/graphs/`](docs/graphs/) | Exported PNG graphs organized by gesture and comparison. |
 | [`scripts/gesture_features.py`](scripts/gesture_features.py) | Shared preprocessing and temporal and differential feature extraction. |
-| [`scripts/train_rotation.py`](scripts/train_rotation.py) | Earlier standalone Random Forest rotation experiment. |
+| [`scripts/train_rotation.py`](scripts/train_rotation.py) | Standalone logistic regression rotation experiment. |
 | [`gesture_training.ipynb`](gesture_training.ipynb) | Complete model training, evaluation and export notebook. |
 | [`model.pkl`](model.pkl) | Fitted four-gesture classifier and feature scaler. |
 | [`scripts/infer.py`](scripts/infer.py) | Live ESP32 inference and prediction from recorded CSV files. |
