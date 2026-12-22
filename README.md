@@ -321,3 +321,7 @@ Predictions on all 112 existing trials have been checked against the notebook fe
 - **Validation:** evaluate on untouched recordings from new sessions and report per-class precision, recall, confusion matrices and recording conditions alongside accuracy.
 
 The project's central experiment investigates the relationship between capacitive coupling, electrode geometry and hand movement. The classifier demonstrates an application of those measurements, and the graphs and labelled recordings provide a basis for further controlled experiments.
+
+---
+
+_made with 💗 from fourtysevencode (Ronak Pal)_
